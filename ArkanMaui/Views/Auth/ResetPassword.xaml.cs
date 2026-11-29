@@ -36,7 +36,7 @@ public partial class ResetPassword : ContentPage
         string p = e.NewTextValue ?? "";
         int score = 0;
 
-        if (p.Length >= 8) score++;
+        if (p.Length >= 6) score++;
         if (p.Any(char.IsUpper) && p.Any(char.IsLower)) score++;
         if (p.Any(char.IsDigit)) score++;
         if (p.Any(c => !char.IsLetterOrDigit(c))) score++;
