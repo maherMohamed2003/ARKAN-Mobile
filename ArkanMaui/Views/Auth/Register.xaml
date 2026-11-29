@@ -483,6 +483,7 @@
                 <!-- REGISTER BUTTON -->
 
                 <Button
+                    x:Name="RegisterButton"
                     Text="REGISTER"
                     FontFamily="PlusJakartaSans"
                     Style="{StaticResource ArkanPrimaryButton}"

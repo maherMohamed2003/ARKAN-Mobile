@@ -80,7 +80,7 @@
                         HorizontalOptions="Center" />
                 </VerticalStackLayout>
 
-                <!-- User Name -->
+                <!-- Email -->
                 <VerticalStackLayout Spacing="3" Margin="0,4,0,0">
                     <Label 
                         Style="{StaticResource FieldLabel}" 
@@ -148,7 +148,7 @@
                             
                             <Image x:Name="TogglePasswordButton"
                                    Grid.Column="2"
-                                   Source="eye.png"
+                                   Source="lockedeye.png"
                                    Aspect="AspectFit"
                                    WidthRequest="18"
                                    HeightRequest="18"
