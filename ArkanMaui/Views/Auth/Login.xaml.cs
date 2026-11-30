@@ -12,6 +12,13 @@ public partial class Login : ContentPage
     public Login()
     {
         InitializeComponent();
+
+        var savedEmail = Preferences.Get("email", string.Empty);
+        if (!string.IsNullOrEmpty(savedEmail))
+        {
+            EmailEntry.Text = savedEmail;
+            RememberCheck.IsChecked = true;
+        }
     }
 
     private void OnTogglePasswordClicked(object sender, EventArgs e)
@@ -48,22 +55,37 @@ public partial class Login : ContentPage
                 {
                     PropertyNameCaseInsensitive = true
                 });
+
+                if(loginResponse?.value == null)
+                {
+                    await DisplayAlertAsync("Error", "Unexpected error occurred.", "OK");
+                    return;
+                }
                 await SecureStorage.SetAsync("token", loginResponse.value.accessToken);
 
-                await DisplayAlert("Success", "Welcome Back! \n" + loginResponse.value.fullName, "OK");
+                if(RememberCheck.IsChecked)
+                {
+                    Preferences.Set("email", email);
+                }
+                else
+                {
+                    Preferences.Remove("email");
+                }
+
+                await DisplayAlertAsync("Success", "Welcome Back! \n" + loginResponse.value.fullName, "OK");
             }
             else
             {
-                await DisplayAlert("Error", "Invaild Email Or Password", "OK");
+                await DisplayAlertAsync("Error", "Invalid Email Or Password", "OK");
             }
         }
         catch (TaskCanceledException)
         {
-            await DisplayAlert("Error", "The request timed out.", "OK");
+            await DisplayAlertAsync("Error", "The request timed out.", "OK");
         }
         catch (HttpRequestException ex)
         {
-            await DisplayAlert("Network error", ex.Message, "OK");
+            await DisplayAlertAsync("Network error", ex.Message, "OK");
         }
         finally
         {

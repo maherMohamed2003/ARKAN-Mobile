@@ -26,7 +26,7 @@ public partial class RestoreAccount : ContentPage
 
         if (string.IsNullOrWhiteSpace(email) || !email.Contains('@'))
         {
-            await DisplayAlert("Error", "Please enter a valid email.", "OK");
+            await DisplayAlertAsync("Error", "Please enter a valid email.", "OK");
             return;
         }
 
@@ -57,20 +57,20 @@ public partial class RestoreAccount : ContentPage
             }
             else
             {
-                await DisplayAlert("Error", "We couldn't find an account with this email.", "OK");
+                await DisplayAlertAsync("Error", "We couldn't find an account with this email.", "OK");
             }
         }
         catch (TaskCanceledException)
         {
-            await DisplayAlert("Error", "The request timed out.", "OK");
+            await DisplayAlertAsync("Error", "The request timed out.", "OK");
         }
         catch (HttpRequestException ex)
         {
-            await DisplayAlert("Network error", ex.Message, "OK");
+            await DisplayAlertAsync("Network error", ex.Message, "OK");
         }
         catch (JsonException)
         {
-            await DisplayAlert("Error", "Unexpected response from the server.", "OK");
+            await DisplayAlertAsync("Error", "Unexpected response from the server.", "OK");
         }
         finally
         {

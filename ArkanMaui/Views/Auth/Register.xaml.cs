@@ -9,7 +9,7 @@ public partial class RegisterPage : ContentPage
 {
     private static readonly HttpClient _client = new()
     {
-        Timeout = TimeSpan.FromSeconds(30)
+        Timeout = TimeSpan.FromSeconds(20)
     };
 
     private FileResult? _selectedImage;
@@ -37,6 +37,13 @@ public partial class RegisterPage : ContentPage
             return;
         }
 
+        if (!TermsCheck.IsChecked)
+        {
+            await DisplayAlert("Terms", "Please accept the Terms & Conditions.", "OK");
+            return;
+        }
+
+
         string firstName = FirstName.Text.Trim();
         string lastName = LastName.Text.Trim();
         string email = Email.Text.Trim();
@@ -51,10 +58,10 @@ public partial class RegisterPage : ContentPage
             return;
         }
 
-        if (password.Length < 8)
+        if (password.Length < 6)
         {
             await DisplayAlert("Password Error",
-                "Password must be at least 8 characters.", "OK");
+                "Password must be at least 6 characters.", "OK");
             return;
         }
 
@@ -202,7 +209,7 @@ public partial class RegisterPage : ContentPage
 
             _selectedImage = result;
 
-            using var previewStream = await result.OpenReadAsync();
+            // using var previewStream = await result.OpenReadAsync();
 
             ProfileImagePreview.Source =
                 ImageSource.FromStream(() => result.OpenReadAsync().Result);
